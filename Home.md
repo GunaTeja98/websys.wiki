@@ -16,23 +16,18 @@ localhost:3000/user/index - displays a list of all users in the database.
 
 localhost:3000/user/photo/id – return a web page displaying all of the photos belonging to that user.
 
-https://github.com/GunaTeja98/websys/wiki/_new:
+https://github.com/GunaTeja98/websys/wiki/Home:
 
 URL to YouTube Video (that features going over how you created your EC2 configured instance): https://www.youtube.com/watch?v=DcmaGCCc6V8
 
 URL showing launch of EC2 instance: https://github.com/apurvasraj/PhotoSite/wiki/Launching-an-EC2-instance
 
-Creating a Docker Image locally: https://github.com/apurvasraj/PhotoSite/files/5295326/Create.a.Docker.Image.locally.docx Youtube link for local docker creation: https://www.youtube.com/watch?v=WziUUjFGtwo&t=4s Dockerize Photosite Application: https://github.com/apurvasraj/PhotoSite/wiki/Dockerize-Photosite-Application:
 
-SECTION 2 Demonstration of Application working -successfully deployed via Docker & runs
-URL showing Deploying photosite as a docker container: https://github.com/apurvasraj/PhotoSite/wiki/Deploying-Photo-Site-Application-as-a-Docker-Container
 
-Screenshots of Photosite Application: https://github.com/apurvasraj/PhotoSite/wiki/Photosite-Application-screenshots-from-EC2
 
-Showing the usage inside the Amazon AWS console: https://github.com/apurvasraj/PhotoSite/wiki/Usage-inside-the-Amazon-AWS-console-and-Discussing-EC2-Versus-Elastic-BeanStalk
 
 SECTION 3 :
-The project is working successfully
+The docker part of the project is not functioning
 
 SECTION 4: YouTube URL
 This  Youtube video covers all the below points :
