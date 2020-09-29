@@ -5,8 +5,8 @@ Section 1: Intro and Purpose
 This project describes the MVC (model-view-controller) based photo-sharing website using Ruby-on-Rails with SQLite database and deploying into an Amazon EC2 instance. The objective of this project is to get hands-on experience in creating a photo-site application in Ruby on Rails, creating and using a Docker Container, deploying Ruby on Rails system into Docker Container and Docker Container to an EC2 (AWS) instance.
 
 • Creating Photo-site Application 
-• Create and use Docker container, deploy Ruby on Rails system into this Docker Container. 
-• Deploy using the Docker Container to an EC2 (AWS) instance.
+• Using S3 to store the photos used in this project. 
+
 
 We start by creating three models- User, Photo, Comment. Migration files are updated to create tables in the database and the Controller is created to get the data from the database. Create controllers and views that implement two URLs.
 
@@ -18,9 +18,9 @@ localhost:3000/user/photo/id – return a web page displaying all of the photos 
 
 https://github.com/GunaTeja98/websys/wiki/Home:
 
-URL to YouTube Video (that features going over how you created your EC2 configured instance): https://www.youtube.com/watch?v=DcmaGCCc6V8
+URL to YouTube Video (that features going over how you created your EC2 configured instance): https://www.youtube.com/watch?v=rNjKQxRHeIM&feature=youtu.be
 
-URL showing launch of EC2 instance: https://github.com/apurvasraj/PhotoSite/wiki/Launching-an-EC2-instance
+URL showing the launch of EC2 instance: 
 
 
 
