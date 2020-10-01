@@ -1,165 +1,223 @@
-Welcome to the web sys wiki!
+Welcome to the CS651 wiki!
 
-Deploy PhotoSite on AWS EC2 with Docker container
-Table of Contents
-Introduction and Purpose
-Project Description
-Application Endpoints
-Database
-File Storage
-Ec2 setup
-Docker Container
-Demonstration of Application working
-Things not working
-YouTube Tutorial
-Special Issue1 What happens when an instance stops running?
-Special Issue2 What happens when you reboot an instance?
+# *Section 1*
 
-1. Introduction and Purpose
-Project Description
-Photosite is a simple photo website application on Ruby on Rails and Sqlite3 for backend database. The application will be hosted in Amazon Ec2 instance using Docker.
+Welcome to the Photosite wiki! 
 
-Application Endpoints
-The website had two URIs:
+youtube links for the project:
 
-user/index - Home page which lists all the users in the database
-photo/index/:id - Displays all the photos that belongs to a User Id. For each photo it displays who posted the photo , creation time of the photo and all the comments with who posted the comment.
+https://youtu.be/jhkGOh5oOU4
+https://youtu.be/7TPlmhKkB8s
+https://youtu.be/9OmUsGxwOYY
 
-Database
-The database contains 3 tables with following relationship:
+*# Description * Application Name: Photosite in Ruby on Rails using SQLlite Database 
 
-User : Each User can have many photos and many comments
-Photo : Each Photo can belong to one user and has many comments
-Comment : Each Comment can belong to one user and one photo
-File Storage
-The Photosite web app uses Amazon s3 bucket to store the images of its users.
+Description: In this project the first URL: user/index will display a webpage that lists the information of all the users (userid, first name, last name). Clicking on the user's first name, which is a link will navigate to the second URL:/photo/index/id. This page will display the user photo, photo creation time, comments on that photo and comment created time, name of the user who commented.
 
-Ec2 setup
-Link to Ec2 instance set up
+# *Section 2*
 
-Docker Container
-First one line intro on what is a docker image !!
-A Docker container image is a lightweight, standalone, executable package of software that includes everything needed to run an application: code, runtime, system tools, system libraries and settings.
-We create docker image with Dockerfile and push the image to docker hub.
+Demonstration of Project:```` This is the first page showing the list of users with their id’s and names. Here the ‘first-name’ should be a link to the user’s respective page containing their photos and comments. I have the user id as the link.
 
 
-Step 1: Create Dockerfile
+![user_index](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/IPv4address.png)
 
-FROM ruby:2.7.0                            #base image 
-
-WORKDIR /usr/src/app                       # working directory inside the container, this is where our code goes into
-COPY Gemfile ./                            # this will mount gems to application container
-COPY Gemfile.lock ./
-RUN bundle install
-COPY . .
-
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -             # yarn installation steps
-RUN echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
-RUN apt-get update -qq && apt-get install -y yarn
-RUN yarn install
-
-EXPOSE 3000                               # expose 3000 port
-CMD ["rails", "server", "-b", "0.0.0.0"]  #command to run our RoR application
-Step 2: Build docker image with cli
-
- docker image build -t mdeepa/photosite-webapp .
-This creates a docker image "mdeepa/photosite-webapp" in local. You can view the docker list of docker images with docker image list
-
-Step 3: Provision a docker container with the image created
-
- docker run -p 3000:3000 mdeepa/photosite-webapp
-You can see a docker container running with the image created in previous step.
-
-Step 4: Push the Docker Image
-
- docker login
-Login to docker hub with your credentials
-
- docker push mdeepa/photosite-webapp
-Push the image into docker hub.The image is a public image and accessible via internet. DockerhubImage.png
+Given below is the example of the pages of each user, displaying their photo, comments, and date.
 
 
-2. Demonstration of Application working
-Ec2 Instance Configuration
-We provision and configure Ec2 instance in AWS console as follows:
+![photo_user_link](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/IPv4pic.png)
 
-Launch instance Ec2-launch
-Choose AMI Ec2-AMI
-3.Choose instance type Ec2-InstanceType.png
-Edit instance configuration settings Ec2-ConfigurationSettings
-5.Configure instance security group Ec2-SecurityGroup.png
-6.Click on 'Review And Launch'. Create a new key pair. Ec2-KeyPair.png
-7.See you running instance Ec2-Running.png
-Connect to Ec2 Instance
-You can connect to ec2 instance via ssh/putty. Here I am connecting via SHH client.
 
- ssh -i mani_cs651_amiubuntu_csuebpem.pem ubuntu@54.196.114.235
-This command will login to your ec2 instance.
-You need to change the permissions of your key and connect to your instance for more details:
-Ec2-sshConnect.png
-After successful connection
-Ec2-machine.png
+The photos are uploaded in Amazon AWS S3 bucket with bucket name: vsiripurapu as shown in the below screenshot
 
-Install Docker on Ec2 instance
-The docker installation steps for ubuntu can be found here
-Step 1: Install Docker Engine
+![S3 bucket](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/S3-1.png)
 
- sudo apt-get update
- sudo apt-get install docker-ce docker-ce-cli containerd.io
-Step 2: Add User to docker group to run docker commands without sudo
+Here one can see in the "inspect" page that the source of images is AWS S3 bucket vsiripurapu
+
+ ![bucket link in image](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/S3-2.png)
+ ![bucket link in image](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/S3-3.png)
+
+Here one can see in the permissions made public for the images in AWS S3 bucket vsiripurapu
+
+ ![bucket link in image](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/S3-4.png)
+
+Here one can see the uploaded photos confirmation in AWS S3 bucket vsiripurapu
+
+ ![bucket link in image](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/S3-5.png)
+ 
+
+# *Section 3*
+
+Docker container
+We create a Docker image with Dockerfile and push it to our Docker Hub
+
+*Step 1*
+
+Create Dockerfile
+
+![dockerfile](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerfile.png)
+
+*Step 2*
+
+create a docker image with the following command
+
+docker image build -t gunateja/photositer-web .
+
+![img build](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerimgbuild.png)
+
+*Step 3*
+
+Provision a docker container with the image created via the following command
+
+ docker run -p 3000:3000 gunateja/photositer-web
+
+We can see a list of images created as below:
+
+![7](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerrun2.png)
+
+*Step 4*
+
+Login to docker and push our Docker image to Docker Hub
+
+docker login
+
+![7](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerlogin.png) 
+
+docker push gunateja/photositer-web
+
+
+![8](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerpush.png)
+
+Now we can see our docker hub has repository created
+
+
+![docker hub](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/DockerRepo.png)
+![docker desktop running](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/DockerDeskRun.png)
+
+
+
+*Step 5*
+
+*EC2*
+
+Launch EC2 instance with the following screenshots of settings
+
+![ec2 instance ami](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/EC2-1.png)
+
+![ec2 instance type](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/EC2-2.png)
+
+![ec2 review](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/EC2-2.png)
+
+
+Now we can see our EC2 instance running 
+
+![instance run](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/EC2-3.png)
+
+Next is connecting to our instance
+
+*Step 6*
+
+We will use SSH client Putty for connecting to our instance
+
+Add public IPv4 address of our instance in the host/IP address field of Putty
+
+![putty1](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/putty1.png)
+
+Type in the username in the "Data" tab of Putty, in my case it is:
+
+"ec2-user"
+
+![putty2](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/puttyconnect.png)
+
+Browse and put in the private key for our instance (.ppk version converted from .pem version, through puttygen)
+
+![putty3](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/ppkfile.png)
+
+Next click open, and our instance should be connected
+
+![9](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/privkey.png)
+![99](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Puttylogin.png)
+
+
+
+*Step 7*
+
+Install Docker on our EC2 instance with the following commands
+
+sudo apt-get update
+
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+
+![10](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/ubuntu-1.png)
+![10](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/ubuntu-2.png)
+
+
+*Step 8*
+
+Pull docker image from docker hub
+
+docker pull gunateja/photositer-web
+
+![10](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerpush.png)
+
+
+*Step 9*
+
+Add User to docker group to run docker commands without sudo
+
 
 sudo usermod -aG docker ${USER}
-Run Photosite application with docker container
-Step 1: Pull image from docker hub onto Ec2 instance
 
- docker pull mdeepa/photosite-webapp
-You can see the image list Ec2-ImageList.png
+![10](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/ubuntu-2.png)
 
-Step 2: Run docker container
 
- docker run -p 3000:3000 mdeepa/photosite-webapp
-Run command creates a container layer over the specified image, and then starts it using the specified command Ec2-Dockerrun.png
+Step 10
 
-Access Photosite application url
-The Photosite application url is accessible with our Ec2 instance Public Ipv4 address exposed to port 30000 http://52.22.231.77:3000
-user/index
-Photosite-home
+run docker container
 
-photo/index/4 Photosite-eg.png
+docker run -p 3000:3000 gunateja/photositer-web
 
-3. Things not working
-Everything seems to be fine with our Photosite application Kudos
+![docker running on ec2](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/Dockerrun2.png)
 
-4. YouTube Tutorial
-Link to photosite application youtube tutorial with Docker
-Link to photosite application youtube tutorial on Ec2
+And now in browser use EC2 instance's public IPv4 address combined with the port in use to see our photosite-web app running on our EC2 instance
 
-5. Special Issue1 What happens when an instance stops running?
-When an instance stops, the data is lost. In order to save the data create image out of your instance. You can use this image to reinstate a instance
+http://54.163.202.118:3000/user/index
 
-Ec2-imagefirst.png
+We can see our user page here
 
-Ec2-Imagecreate.png
+![photosite web app running on EC2](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/IPv4address.png)
 
-Ec2-Imagerunning.png
+This is one of the photos pages
 
-You cannot store AMI to a s3 bucket but you can store a snapshot of the AMI EBS volume which is automatically stored in a s3 bucket. The other option is you can also export an instance to s3 with create-instance-export-task, for which you will be charged the standard Amazon S3 rates for the bucket where the exported VM is stored. In addition, there might be a small charge for the temporary use of an Amazon EBS snapshot
+![photos page on ec2](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/IPv4pic.png)
 
-6. Special Issue 2: What happens when you reboot an instance?
-When an instance gets rebooted the IP address changes and the url of our Photosite changes. Users will not be happy about it! To prevent this we will attach static IP to our instance through Elastic IPs
+# *Section 4*
 
-Ec2-elasticIP.png
+Discussion of the part not implemented
 
-Ec2-ipCreate.png
+Everything running successfully
 
-Ec2-ipAssociate.png
+Project Status: Successfully completed project. 
 
-Ec2-AssociateInstance.png
+Included all aspects - Docker push, Amazon Instance, Image pull, and Application run.
 
-Ec2-instanceWithIp.png
 
-You cn see our instance has static ip attached to it
+# *Section 5*
+
+Special Issue 1 When an instance stops running we can freeze it by using AMIs (Amazon Machine Image). This will store the state of the application and there won't be any data loss. For Complete implementation, we need to create an Amazon S3 bucket and export this EC2 image to it.
+
+# *Section 6*
+
+Special Issue 2 The solution to IP address changing is creating Elastic IPs. In EC2 we can create elastic IPs and allocate them to one instance. This way we can have the same IP even if the Instance stops or reboots.
+
+![photos elastic](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/ElasticIP1.png)
+![photos elastic](https://github.com/GunaTeja98/websys/blob/master/app/assets/images/ElasticIP2.png)
+
+[![elastic]](https://youtu.be/8Q0RBKy8aFg)
+
+# *Section 7*
+
+In Amazon EC2 the user has to do most of the installation (of ruby, gems, etc.) and push/pull of images. In ElasticBeanstalk this is done automatically. Another difference is that EBS is completely free of cost, unlike EC2.
 
 Amazon Ec2 vs Elastic beanstalk
-EC2 is the Amazon service that lets you create and launch servers in the AWS cloud. It provides a complete web services API to access the various services available on the Amazon Web Services platform.
+EC2 is the Amazon service that lets you create and launch servers in the AWS cloud. It provides complete web services API to access the various services available on the Amazon Web Services platform.
 Elastic Beanstalk orchestrates different AWS services like EC2, Auto Scaling, and S3 for the purpose of deploying elastic cloud applications.
