@@ -3,12 +3,13 @@ Welcome to the CS651 wiki!
 # *Section 1*
 
 Welcome to the Photosite wiki! 
+Photosite link: http://54.91.113.251:3000/user/index
 
 youtube links for the project:
 
-https://youtu.be/jhkGOh5oOU4
-https://youtu.be/7TPlmhKkB8s
-https://youtu.be/9OmUsGxwOYY
+photosite-1: https://youtu.be/jhkGOh5oOU4
+photosite-2: https://youtu.be/7TPlmhKkB8s
+photosite-3: https://youtu.be/9OmUsGxwOYY
 
 *# Description * Application Name: Photosite in Ruby on Rails using SQLlite Database 
 
